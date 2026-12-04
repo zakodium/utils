@@ -13,6 +13,7 @@ import type {
  * @see {import('./consume_consumers.ts').array} - Array consumer
  * @see {import('./consume_consumers.ts').set} - Set consumer
  * @see {import('./consume_consumers.ts').map} - Map consumer
+ * @returns tuple of consumed values and the return value of the iterator.
  */
 export function consume<T, R>(
   iterator: Iterator<T, R>,

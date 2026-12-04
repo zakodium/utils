@@ -29,6 +29,8 @@ export interface RangeOptions {
 
 /**
  * A flexible range generator.
+ * By default, the range is `[start; end[` step by `step`.
+ * Use `incrementInclude` or `decrementInclude` to include `end` in range.
  * @param options
  */
 export function* range(options: RangeOptions = {}) {
