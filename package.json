@@ -8,7 +8,10 @@
   "author": "tpoisseau",
   "type": "module",
   "exports": {
-    ".": "./lib/index.js"
+    ".": "./lib/index.js",
+    "./iterators": "./lib/iterators/index.js",
+    "./iterators/comparators": "./lib/iterators/range_comparators.js",
+    "./iterators/consumers": "./lib/iterators/consume_consumers_index.js"
   },
   "types": "./lib/index.d.ts",
   "files": [

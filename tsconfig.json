@@ -3,7 +3,8 @@
   "compilerOptions": {
     "noUncheckedIndexedAccess": true,
     "outDir": "lib",
-    "types": ["node"]
+    "types": ["node"],
+    "lib": ["ES2025"]
   },
   "include": ["src", "vite*.ts"]
 }
