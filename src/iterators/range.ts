@@ -1,8 +1,5 @@
-/**
- * True: continue the iteration
- * False: end the iteration
- */
-export type RangeComparator = (cursor: number, end: number) => boolean;
+import type { RangeComparator } from './range_comparators.ts';
+import { decrementExclude, incrementExclude } from './range_comparators.ts';
 
 export interface RangeOptions {
   /**
@@ -25,7 +22,7 @@ export interface RangeOptions {
    * This options should be use very carefully,
    * or it could end with an unexpected infinite generator.
    * @default cursor < end if step >=0, else cursor > end
-   * @see rangeComparators - it contains end exclude (defaults) and end include variants.
+   * @see {import('./range_comparators.ts')} - it contains end exclude (defaults) and end include variants.
    */
   comparator?: RangeComparator;
 }
@@ -39,35 +36,9 @@ export function* range(options: RangeOptions = {}) {
   const end = options.end ?? (Math.sign(step) >= 0 ? Infinity : -Infinity);
   const comparator: RangeComparator =
     options.comparator ??
-    (Math.sign(step) >= 0
-      ? incrementExcludeComparator
-      : decrementExcludeComparator);
+    (Math.sign(step) >= 0 ? incrementExclude : decrementExclude);
 
   for (let cursor = start; comparator(cursor, end); cursor += step) {
     yield cursor;
   }
 }
-
-const incrementExcludeComparator: RangeComparator = (cursor, end) =>
-  cursor < end;
-const decrementExcludeComparator: RangeComparator = (cursor, end) =>
-  cursor > end;
-const incrementIncludeComparator: RangeComparator = (cursor, end) =>
-  cursor <= end;
-const decrementIncludeComparator: RangeComparator = (cursor, end) =>
-  cursor >= end;
-
-export const rangeComparators = Object.freeze({
-  increment: Object.freeze({
-    end: Object.freeze({
-      exclude: incrementExcludeComparator,
-      include: incrementIncludeComparator,
-    }),
-  }),
-  decrement: Object.freeze({
-    end: Object.freeze({
-      exclude: decrementExcludeComparator,
-      include: decrementIncludeComparator,
-    }),
-  }),
-});

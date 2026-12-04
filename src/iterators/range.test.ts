@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 
-import { range, rangeComparators } from './range.ts';
+import { range } from './range.ts';
+import { decrementInclude, incrementInclude } from './range_comparators.ts';
 
 test('finite positive sequence', () => {
   const sequence = range({ end: 10 }).toArray();
@@ -25,7 +26,7 @@ test('from 10 to 100', () => {
     start: 10,
     end: 100,
     step: 10,
-    comparator: rangeComparators.increment.end.include,
+    comparator: incrementInclude,
   }).toArray();
 
   expect(sequence).toStrictEqual([10, 20, 30, 40, 50, 60, 70, 80, 90, 100]);
@@ -36,7 +37,7 @@ test('from 100 to 10', () => {
     start: 100,
     end: 10,
     step: -10,
-    comparator: rangeComparators.decrement.end.include,
+    comparator: decrementInclude,
   }).toArray();
 
   expect(sequence).toStrictEqual([100, 90, 80, 70, 60, 50, 40, 30, 20, 10]);
