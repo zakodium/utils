@@ -31,7 +31,8 @@ export interface RangeOptions {
  * A flexible range generator.
  * By default, the range is `[start; end[` step by `step`.
  * Use `incrementInclude` or `decrementInclude` to include `end` in range.
- * @param options
+ * @param options - The range options.
+ * @yields {number} - range iteration values from start (included) to end (excluded by default), step by step.
  */
 export function* range(options: RangeOptions = {}) {
   const { start = 0, step = 1 } = options;

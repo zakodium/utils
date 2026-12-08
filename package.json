@@ -11,7 +11,7 @@
     ".": "./lib/index.js",
     "./iterators": "./lib/iterators/index.js",
     "./iterators/comparators": "./lib/iterators/range_comparators.js",
-    "./iterators/consumers": "./lib/iterators/consume_consumers_index.js"
+    "./iterators/collectors": "./lib/iterators/collect_collectors_index.js"
   },
   "types": "./lib/index.d.ts",
   "files": [

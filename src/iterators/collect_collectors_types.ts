@@ -4,11 +4,11 @@ export interface Collection<T> {
 
 export type InferCollectionItem<C> = C extends Collection<infer T> ? T : never;
 
-export interface Consumer<C extends Collection<unknown>> {
+export interface Collector<C extends Collection<unknown>> {
   results: C;
 
   push(value: InferCollectionItem<C>): void;
 }
 
-export type InferConsumerCollection<C> =
-  C extends Consumer<infer Col> ? Col : never;
+export type InferCollectorCollection<C> =
+  C extends Collector<infer Col> ? Col : never;

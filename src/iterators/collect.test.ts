@@ -1,33 +1,33 @@
 import { expect, expectTypeOf, test } from 'vitest';
 
-import { consume } from './consume.ts';
-import { map, set } from './consume_consumers.ts';
+import { collect } from './collect.ts';
+import { map, set } from './collect_collectors.ts';
 import { sequence } from './sequence.ts';
 
-test('default consume array', () => {
+test('default collect array', () => {
   const iterator = sequence().take(5);
 
-  expect(consume(iterator)).toStrictEqual([[0, 1, 2, 3, 4], undefined]);
+  expect(collect(iterator)).toStrictEqual([[0, 1, 2, 3, 4], undefined]);
 
-  expectTypeOf(consume(iterator)).toEqualTypeOf<
+  expectTypeOf(collect(iterator)).toEqualTypeOf<
     [values: number[], undefined]
   >();
 });
 
-test('consume to set', () => {
+test('collect to set', () => {
   const iterator = sequence(1, 0).take(5);
 
-  expect(consume(iterator, set<number>())).toStrictEqual([
+  expect(collect(iterator, set<number>())).toStrictEqual([
     new Set([1]),
     undefined,
   ]);
 
-  expectTypeOf(consume(iterator, set<number>())).toEqualTypeOf<
+  expectTypeOf(collect(iterator, set<number>())).toEqualTypeOf<
     [values: Set<number>, undefined]
   >();
 });
 
-test('consume to map with return value', () => {
+test('collect to map with return value', () => {
   interface Item {
     key: string;
     value: string;
@@ -42,7 +42,7 @@ test('consume to map with return value', () => {
 
   const iterator = getIterator();
 
-  const [values, returns] = consume(
+  const [values, returns] = collect(
     iterator,
     map<string, Item>((value) => value.key),
   );
