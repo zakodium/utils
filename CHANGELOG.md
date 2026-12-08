@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/zakodium/utils/compare/v0.7.0...v0.8.0) (2026-12-08)
+
+
+### Features
+
+* add some iterators helpers ([#24](https://github.com/zakodium/utils/issues/24)) ([7472924](https://github.com/zakodium/utils/commit/74729243dc4eb431cc8f7480ebc805756d1ed8e0))
+
 ## [0.7.0](https://github.com/zakodium/utils/compare/v0.6.0...v0.7.0) (2026-10-23)
 
 
